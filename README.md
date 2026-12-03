@@ -174,7 +174,6 @@ The `config.json` shipped with the App and the registration also carry `copy` an
 
 - The input must be continuous raw data read with `mne.io.read_raw_fif`; epoched `.fif` files are not accepted. With a blank `ch_name` and no ECG channel (type `ecg`) in the recording, MNE reconstructs an ECG signal from the magnetometers (or gradiometers); for EEG-only recordings without an ECG channel it raises an error, so name a channel in `ch_name`.
 - `qrs_threshold` is registered as a string, so a value typed in the brainlife.io form reaches MNE as a string; any string other than `auto` (for example `0.5`) makes MNE raise `ValueError: threshold value must be "auto" or a float`. A numeric threshold can only be given as a JSON number in a hand-written `config.json`.
-- The ECG-evoked joint plots are saved with `for i, fig in enumerate(plot_joint())`. MNE returns a list of figures only when the data have several channel types; with a single channel type (for example EEG-only data) it returns one figure and this loop raises a `TypeError`. The error occurs after `proj.fif` and `ecg_projectors.png` have been written but before the report and `product.json`, so such a run fails without a report. This is a code limitation that this README documents and does not fix.
 
 ## Citing
 

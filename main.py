@@ -67,14 +67,17 @@ ecg_projs, ecg_events = mne.preprocessing.compute_proj_ecg(raw, raw_event=None, 
 mne.write_proj(os.path.join('out_dir', 'proj.fif'), ecg_projs, overwrite=True)
 
 # == FIGURES ==
-fig_ep = mne.viz.plot_projs_topomap(ecg_projs, info=raw.info)
+fig_ep = mne.viz.plot_projs_topomap(ecg_projs, info=raw.info, show=False)
 topomap_path = os.path.join('out_figs', 'ecg_projectors.png')
 fig_ep.savefig(topomap_path)
 
 ecg_evoked = mne.preprocessing.create_ecg_epochs(raw).average()
 ecg_evoked.apply_baseline((None, None))
 
-f = ecg_evoked.plot_joint()
+# plot_joint returns a list of figures for several channel types, one Figure otherwise
+f = ecg_evoked.plot_joint(show=False)
+if not isinstance(f, list):
+    f = [f]
 joint_paths = []
 for i, fig in enumerate(f):
     joint_path = os.path.join('out_figs', f'ecg_{i}.png')
